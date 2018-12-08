@@ -1,2 +1,3 @@
 # The Particle Fire Simulation revision
-![Screenshot of the program](https://github.com/sorhanp/particlefire-revision/blob/master/docs/assets/wiki_screenshot_blue.png?raw=true)
+<a href="url"><img src="https://raw.githubusercontent.com/sorhanp/particlefire-revision/master/docs/assets/wiki_screenshot_blue.png" align="center" height="48" width="48" ></a>
+
