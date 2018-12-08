@@ -1,0 +1,1 @@
+# Fullscreen screenshots of the program running
