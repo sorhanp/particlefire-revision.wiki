@@ -1,4 +1,4 @@
-# Fullscreen screenshots of the program running
+## Fullscreen screenshots of the program running
 
 ![Blue screenshot](https://github.com/sorhanp/particlefire-revision/blob/master/docs/assets/blog_screenshot_blue.png?raw=true)
 
