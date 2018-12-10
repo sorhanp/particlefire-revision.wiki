@@ -124,3 +124,71 @@ namespace particlefire {
 		return true;
 	}
 ```
+
+### Init()
+```cpp
+//Method for initializing SDL-library. Returns true(1) if init was successful, else false(0)
+	bool Screen::Init() {
+		//Checks if SDL video initialization works, which returns value zero if everything is ok. Otherwise prints out error message from SDL_GetError() and returns false
+		if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+			SDL_Log("Unable to initialize SDL: %s", SDL_GetError());
+			return false;
+		}
+
+
+		//This function is used to create a window with the specified position, dimensions, and flags. It is using predefined pointer m_window of Screen-class
+		m_window = SDL_CreateWindow(
+			"The Particle Fire Simulation", //Title of the window
+			SDL_WINDOWPOS_CENTERED, //The position of the window on x-axis
+			SDL_WINDOWPOS_CENTERED, //The position of the window on y-axis
+			screen_width_, // the width of the window in pixels
+			screen_height_, // the height of the window in pixels
+			//Both height and width are defined in class as constant static data members
+			SDL_WINDOW_SHOWN); //The final argument is for flags see SDL wiki for more info.
+
+		//Checks if SDL window initialization works, which returns value NULL if there was an error and prints out error message from SDL_GetError(). Returns false before shutting down the SDL-process
+		if (m_window == NULL) {
+			SDL_Log("Unable to initialize SDL window: %s", SDL_GetError());
+			SDL_Quit();
+			return false;
+		}
+
+
+		//This function is used to create a 2D rendering context for a window
+		m_renderer = SDL_CreateRenderer(
+			m_window, //the window where rendering is displayed, in this case pointer called m_window.
+			-1, //the index of the rendering driver to initialize, or -1 to initialize the first one supporting the requested flags
+			SDL_RENDERER_ACCELERATED); //flags see SDL wiki for more info. Basically makes the program use hardware graphics rendering instead of software
+
+		//Checks if SDL renderer initialization works, which returns value NULL if there was an error and  prints out error message from SDL_GetError(). Returns false before shutting down SDL-process.
+		if (m_renderer == NULL) {
+			SDL_Log("Unable to initialize SDL renderer: %s", SDL_GetError());
+			SDL_DestroyWindow(m_window);
+			SDL_Quit();
+			return false;
+		}
+
+
+		//This function is used to create a texture for a rendering context. 
+		m_texture = SDL_CreateTexture(
+			m_renderer,//renderer, The rendering context, where the texture is added on, meaning this case m_renderer-pointer, 
+			SDL_PIXELFORMAT_RGB888,//format, one of the enumerated values in SDL_PixelFormatEnum; see Remarks for details. This uses one byte (255 in decimal) for each pixel
+			SDL_TEXTUREACCESS_STREAMING,//access, one of the enumerated values in SDL_TextureAccess; see Remarks for details in the SDL wiki
+			screen_width_,//the width of the texture in pixels
+			screen_height_);//the height of the texture in pixels
+
+		//Checks if SDL texture initialization works, which returns value NULL if there was an error and prints out error message from SDL_GetError(). 
+		//Returns false after shutting down SDL-processes.
+		if (m_texture == NULL) {
+			SDL_Log("Unable to initialize SDL texture: %s", SDL_GetError());
+			SDL_DestroyWindow(m_window);
+			SDL_DestroyRenderer(m_renderer);
+			SDL_Quit();
+			return false;
+		}
+
+
+		//If everything was initialized correctly return 1
+		return true;
+	}
+```
