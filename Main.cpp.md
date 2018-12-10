@@ -1,7 +1,7 @@
 [tictactoe]:https://en.wikipedia.org/wiki/Tic-tac-toe
-[swarm]:
-[screen]:
-[particle]:
+[swarm]:https://github.com/sorhanp/particlefire-revision/wiki/Swarm.h-and-.cpp
+[screen]:https://github.com/sorhanp/particlefire-revision/wiki/Screen.h-and-.cpp
+[particle]:https://github.com/sorhanp/particlefire-revision/wiki/Particle.h-and-.cpp
 
 Here is the main program that has the game loop of the program.
 ```cpp
