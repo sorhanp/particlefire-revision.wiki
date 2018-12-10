@@ -57,3 +57,61 @@ namespace particlefire {
 		m_lastTime = 0;
 	}
 ```
+
+### ReadSettings()
+```cpp
+	//Method for getting settings from a file
+	bool Swarm::ReadSettings() {
+		//Access the file "settings.cfg" and store it's position to variable file
+		std::ifstream file("settings.cfg");
+		//Variable where to save each line of the file
+		std::string line;
+
+		//Variables for storing the values from file
+		int nparticles(0);
+		double red_speed(0.0);
+		double green_speed(0.0);
+		double blue_speed(0.0);
+
+		//Loop that goes throught the file line by line
+		while (std::getline(file, line)) {
+			std::istringstream sin(line.substr(line.find("=") + 1));
+
+			//If any of the following text snippets are found from the file these if-else statements are true and values are saved to variables
+			if (line.find("#") != -1) {
+				//do nothing, since lines starting with #-character are ignored
+			}
+			else if (line.find("NPARTICLES") != -1) {
+				sin >> nparticles;
+			}
+			else if (line.find("redSpeed") != -1) {
+				sin >> red_speed;
+			}
+			else if (line.find("greenSpeed") != -1) {
+				sin >> green_speed;
+			}
+			else if (line.find("blueSpeed") != -1) {
+				sin >> blue_speed;
+			}
+		}
+
+		//Check that the number of particles from the file are greater than zero
+		if (nparticles > 0) {
+			//Save values to data members
+			nparticles_ = nparticles;
+			red_speed_ = red_speed;
+			green_speed_ = green_speed;
+			blue_speed_ = blue_speed;
+			//Close the file "settings.cfg"
+			file.close();
+		}
+		//If values are negative or zero file is closed and function returns false.
+		else {
+			//Close the file "settings.cfg"
+			file.close();
+			return false;
+		}
+
+		return true;
+	}
+```
