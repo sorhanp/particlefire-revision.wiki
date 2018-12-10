@@ -57,3 +57,22 @@ namespace particlefire {
 		Init();
 	}
 ```
+
+### Init()
+```cpp
+	//Method for initializing a single particle's position, traveling speed and direction
+	void Particle::Init() {
+		//Set particle to start at the middle of the screen.
+		m_xpos = 0;
+		m_ypos = 0;
+
+		//Set the direction and speed by random 
+		m_direction = (2 * M_PI * rand()) / RAND_MAX;//Direction in radians where 2 * PI is 360 degrees
+		m_speed = (0.0004 * rand()) / RAND_MAX;
+		
+		//Increase the speed of certain particles. So everytime result from rand-function is smaller than 32.767 (32767 / 1000) adding little more randomness to the pattern
+		if (rand() < RAND_MAX / 1000) {
+		m_speed *= m_speed / 0.75;
+		}
+	}
+```
