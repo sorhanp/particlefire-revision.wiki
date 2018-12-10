@@ -1,5 +1,6 @@
 * [Home page](https://github.com/sorhanp/particlefire-revision/wiki)
 * [Introduction](https://github.com/sorhanp/particlefire-revision/wiki/Introduction)
+* [Installation and usage](https://github.com/sorhanp/particlefire-revision/wiki/Installation-and-usage)
 * [Source Code explanation](https://github.com/sorhanp/particlefire-revision/wiki/Source-Code-explanation)
 	* [Main.cpp](https://github.com/sorhanp/particlefire-revision/wiki/Main.cpp)
 	* [Screen.h and .cpp](https://github.com/sorhanp/particlefire-revision/wiki/Screen.h-and-.cpp)
