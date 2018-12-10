@@ -1,14 +1,15 @@
 * [Home page](https://github.com/sorhanp/particlefire-revision/wiki)
 * [Introduction](https://github.com/sorhanp/particlefire-revision/wiki/Introduction)
-* Source Code explanation
-	* Main
-	* Screen
-	* Particle
-	* Swarm
-* Concepts explanation
-	* Particle drawing
-		* Position and movement
-		* Color
-	* Box blur
-	* Limiting framerate
+* [Source Code explanation](https://github.com/sorhanp/particlefire-revision/wiki/Source-Code-explanation)
+	* [Main.cpp](https://github.com/sorhanp/particlefire-revision/wiki/Main.cpp)
+	* [Screen.h and .cpp](https://github.com/sorhanp/particlefire-revision/wiki/Screen.h-and-.cpp)
+	* [Particle.h and .cpp](https://github.com/sorhanp/particlefire-revision/wiki/Particle.h-and-.cpp)
+	* [Swarm.h and .cpp](https://github.com/sorhanp/particlefire-revision/wiki/Swarm.h-and-.cpp)
+* [Performance overview](https://github.com/sorhanp/particlefire-revision/wiki/Performance-overview)
+* [Concepts explanation](https://github.com/sorhanp/particlefire-revision/wiki/Concepts-explanation)
+	* [Particle drawing](https://github.com/sorhanp/particlefire-revision/wiki/Particle-drawing)
+		* [Position and movement](https://github.com/sorhanp/particlefire-revision/wiki/Position-and-movement)
+		* [Color](https://github.com/sorhanp/particlefire-revision/wiki/Color)
+	* [Box blur](https://github.com/sorhanp/particlefire-revision/wiki/Box-blur)
+	* [Limiting framerate](https://github.com/sorhanp/particlefire-revision/wiki/Limiting-framerate)
 * [Screenshots of the program](https://github.com/sorhanp/particlefire-revision/wiki/Screenshots-of-the-program)
