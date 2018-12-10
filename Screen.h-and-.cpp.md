@@ -71,3 +71,56 @@ namespace particlefire {
 		m_buffer = new Uint32[screen_width_*screen_height_];
 	}
 ```
+
+### ReadConfig
+```cpp
+//Method for getting settings from a file
+	bool Screen::ReadConfig() {
+		//Access the file "config.cfg" and store it's position to variable file
+		std::ifstream file("config.cfg");
+		//Variable where to save each line of the file
+		std::string line;
+		//Variables for storing the values from file
+		int screen_width(0);
+		int screen_height(0);
+		int target_fps(0);
+
+		//Loop that goes throught the file line by line
+		while (std::getline(file, line)) {
+			std::istringstream sin(line.substr(line.find("=") + 1));
+
+			//If any of the following text snippets are found from the file these if-else statements are true and values are saved to variables
+			if (line.find("#") != -1) {
+				//do nothing, since lines starting with #-character are ignored
+			}
+			else if (line.find("SCREEN_WIDTH") != -1) {
+				sin >> screen_width;
+			}
+			else if (line.find("SCREEN_HEIGHT") != -1) {
+				sin >> screen_height;
+			}
+			else if (line.find("TARGET_FPS") != -1) {
+				sin >> target_fps;
+			}
+
+		}
+
+		//Check that the values from the file are greater than zero
+		if (screen_width > 0 && screen_height > 0 && target_fps > 0) {
+			//Save values to data members
+			screen_width_ = screen_width;
+			screen_height_ = screen_height;
+			target_fps_ = target_fps;
+			//Close the file "config.cfg"
+			file.close();
+		}
+		//If values are negative or zero file is closed and function returns false.
+		else {
+			//Close the file "config.cfg"
+			file.close();
+			return false;
+		}
+
+		return true;
+	}
+```
