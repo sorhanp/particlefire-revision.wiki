@@ -223,3 +223,45 @@ namespace particlefire {
 		m_buffer[(y * screen_width_) + x] = color;
 	}
 ```
+
+### ApplyBoxBlur()
+```cpp
+	//Method for blurring the particles
+	void Screen::ApplyBoxBlur() {
+		//Algorithm for applying boxblur. For more detailed explanation, please read the documentation
+		for (int y = 1; y < screen_height_ - 1; y++) {
+			for (int x = 1; x < screen_width_ - 1; x++) {
+				int red_total(0);
+				int green_total(0);
+				int blue_total(0);
+
+				for (int row = -1; row <= 1; row++) {
+					for (int col = -1; col <= 1; col++) {
+						int current_x(x + col);
+						int current_y(y + row);
+
+						Uint32 color(m_buffer[current_y * screen_width_ + current_x]);
+
+						Uint8 red(color >> 16);
+						red_total += red;
+						
+						Uint8 green(color >> 8);
+						green_total += green;
+						
+						Uint8 blue(color);
+						blue_total += blue;
+
+					}
+				}
+
+
+				Uint8 red(red_total / 9);
+				Uint8 green(green_total / 9);
+				Uint8 blue(blue_total / 9);
+
+				SetPixel(x, y, red, green, blue);
+
+			}
+		}
+	}
+```
