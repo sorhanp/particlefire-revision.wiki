@@ -193,6 +193,7 @@ namespace particlefire {
 	}
 ```
 
+### SetPixel(int x, int y, Uint8 red, Uint8 green, Uint8 blue)
 ```cpp
 	//Method for setting pixel value on the screen
 	void Screen::SetPixel(int x, int y, Uint8 red, Uint8 green, Uint8 blue) {
