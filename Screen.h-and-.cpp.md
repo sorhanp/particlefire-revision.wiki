@@ -192,3 +192,33 @@ namespace particlefire {
 		return true;
 	}
 ```
+
+```cpp
+	//Method for setting pixel value on the screen
+	void Screen::SetPixel(int x, int y, Uint8 red, Uint8 green, Uint8 blue) {
+		//Check if pixels that is about the be set is out of range of resolution
+		if (x < 1 || x >= screen_width_ - 1 || y < 1 || y >= screen_height_ - 1) {
+			return;
+		}
+
+		//Initialize the 8 byte integer variable with zero value
+		Uint32 color(0);
+
+		//Setting up the red channel with value and shifting two bytes forward in variable to access different color
+		color += red;
+		color <<= 8;
+
+		//Setting up the green channel with value and shifting two bytes forward in variable to access different color
+		color += green;
+		color <<= 8;
+
+		//Setting up the blue channel with value, no need to shift bits anymore
+		color += blue;
+
+		//Setting value in the buffer, to get to right pixel y must be multiplied with SCREEN_WIDTH so that the y-axis moves down to correct row 
+		//and then add x (column value) how far right we have to go from the left. 
+		//With resolution 800x600 On the first run the value is 0 + 0 so the top leftmost pixel. After 800 runs value is 0 + 800 so the to rightmost pixel. 
+		//Then the second row starts updating.
+		m_buffer[(y * screen_width_) + x] = color;
+	}
+```
