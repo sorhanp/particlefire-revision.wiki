@@ -76,3 +76,32 @@ namespace particlefire {
 		}
 	}
 ```
+
+### UpdatePosition(int interval)
+```cpp
+	//Method for updating the particle position on the screen
+	void Particle::UpdatePosition(int interval) {
+
+		//Modify direction of a particle to rotate to left using negative value or right using positive value on each UpdatePosition call
+		m_direction += interval * -0.0001;
+
+		//Calculate where particle will travel
+		double xspeed = m_speed * cos(m_direction);
+		double yspeed = m_speed * sin(m_direction);
+
+		//Change the new position for the particle according the speed and direction calculated above
+		m_xpos += xspeed * interval;
+		m_ypos += yspeed * interval;
+
+		//Check if particle is out of bounds and call Init to create a new one at the middle of the screen
+		if (m_xpos < -1 || m_xpos > 1 || m_ypos < -1 || m_ypos > 1) {
+			Init();
+		}
+
+		//Call Init()-method, thus creating a particle middle of the screen, everytime result from rand-function is smaller than 163 (32767 / 200) adding little more randomness to the pattern
+		if (rand() < RAND_MAX / 200) {
+			Init();
+		}
+
+	}
+```
