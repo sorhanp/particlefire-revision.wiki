@@ -290,3 +290,39 @@ namespace particlefire {
 		SDL_RenderPresent(m_renderer);
 	}
 ```
+
+### ProcessEvents()
+```cpp
+	//Method for event processing
+	bool Screen::ProcessEvents() {
+		//SDL_Event is a union that contains structures for the different event types.
+		SDL_Event event;
+
+		//SDL_PollEvent() removes the next event from the event queue. If there are no events on the queue it returns 0, otherwise it returns 1. While loop is used to process each event in turn
+		while (SDL_PollEvent(&event)) {
+			//Keydown event happens when esc-key is pressed. When that happens return false to main-program.
+			if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_ESCAPE) {
+				return false;
+			}
+			//SDL_QUIT event happens when close-button is press on the window. When that happens return false to main-program.
+			if (event.type == SDL_QUIT) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+```
+
+### LimitFPS(int elapsed)
+```cpp
+	//Method for limiting frames per second(FPS)
+	void Screen::LimitFPS(int elapsed)//Method for limiting frames per second(FPS)
+	{
+		//This delays the program by the amount, which is stored into target_fps_-variable.
+		//Better explanation how frame limiting works see documentation
+		if ((1000 / target_fps_) > SDL_GetTicks() - elapsed) {
+			SDL_Delay(1000 / target_fps_ - (SDL_GetTicks() - elapsed));
+		}
+	}
+```
