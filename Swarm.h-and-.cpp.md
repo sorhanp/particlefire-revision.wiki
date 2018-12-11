@@ -140,3 +140,21 @@ namespace particlefire {
 		}
 	}
 ```
+### Update(int elapsed)
+```cpp
+//Method for updating particles
+	void Swarm::Update(int elapsed) {
+
+		//Calculate the the value between last time and elapsed time
+		//This is used to make particles move constantly on every setting
+		int interval = elapsed - m_lastTime;
+
+		//Run update method for each Particle object.
+		for (int i = 0; i < particlefire::Swarm::nparticles_; i++) {
+			m_particles[i].UpdatePosition(interval);
+		}
+
+		//Store the elapsed time to variabe so that next run it can be calculated again with correct values.
+		m_lastTime = elapsed;
+	}
+```
