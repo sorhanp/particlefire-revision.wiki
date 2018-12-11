@@ -265,3 +265,28 @@ namespace particlefire {
 		}
 	}
 ```
+
+### UpdateScreen()
+```cpp
+	//Screen updating method
+	void Screen::UpdateScreen() {
+		//This function is used to update the given texture rectangle with new pixel data. 
+		SDL_UpdateTexture(
+			m_texture, //texture, the texture to update, in this case pointer m_texture context
+			NULL,//rect, an SDL_Rect structure representing the area to update, or NULL to update the entire texture.
+			m_buffer,//pixels, the raw pixel data in the format of the texture, in this case it is value inside the memory location which is being pointed on by buffer.
+			screen_width_ * sizeof(Uint32));//pitch, the number of bytes in a row of pixel data, including padding between lines. Row is screen width (800 as default) times sizeof(Uint32). 800 lines times each four layers (R)ed, (G)reen, (B)lue and (A)lpha).
+
+		SDL_RenderClear(m_renderer); //Use this function to clear the current rendering target with the drawing color. () inside goes the the rendering context in this case pointer to renderer. This is used to initialize the renderer so that no garbage is being stored inside of it.
+
+		//This function is used to copy a portion of the texture to the current rendering target. 
+		SDL_RenderCopy(
+			m_renderer,//renderer, the rendering context which is m_renderer pointer
+			m_texture,//texture, the source texture; see Remarks for details in the wiki. This time pointer to m_texture context.
+			NULL,//srcrect, the source SDL_Rect structure or NULL for the entire texture 
+			NULL);//dstrect, the destination SDL_Rect structure or NULL for the entire rendering target; the texture will be stretched to fill the given rectangle
+
+			//Use this function to update the screen with any rendering performed since the previous call. Renderer, the rendering context. In this case pointer to renderer.
+		SDL_RenderPresent(m_renderer);
+	}
+```
