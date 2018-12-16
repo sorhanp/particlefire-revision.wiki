@@ -161,8 +161,8 @@ Here is that same pattern in graph format, starting from top right and final upd
 Even if this works and it can be used, doesn’t mean it is completely efficient. In next header, class for particle will be build and make the code even more elegant. Do also notice, that if there is nothing removing the old particle position from the screen after updating the position then rather than single particle moving from one position to another, a line is drawn like in the example grid above. There are many methods for doing that and one of them is [blurring][boxblur] that is also presented on this program. You could also used graphics library function to draw a blank screen after every position change.
 
 
-### Building a particle class and directions using radians
-According to what we have learned so far particle class would look like this:
+### Building a particle class and using radian values for direction
+According to what we have learned so far, a particle class would look like this:
 ```cpp
 class Particle {
 	//Data members
@@ -173,11 +173,11 @@ private:
 	double particle_xSpeed;
 	double particle_ySpeed;
 
-//Data methods
+	//Data methods
 public:
 	//Constructor that sets particle in random position and defines random speed for them
 	Particle(){
-particle_xpos = ((2.0 * rand()) / RAND_MAX) - 1;
+	particle_xpos = ((2.0 * rand()) / RAND_MAX) - 1;
 	particle_ypos = ((2.0 * rand()) / RAND_MAX) - 1;
 
 	particle_xSpeed = 0.001 * (((2.0 * rand()) / RAND_MAX) - 1);
@@ -185,20 +185,20 @@ particle_xpos = ((2.0 * rand()) / RAND_MAX) - 1;
 }
 	//Data method that updates particle position according the speed value
 	void update(){
-particle_xpos += particle_xSpeed;
+	particle_xpos += particle_xSpeed;
 	particle_ypos += particle_ySpeed;
 }
 
 }; //end of class definition
 ```
 
-When an object is created from this class, a constructor sets values to random using the same algorithms described on previous header. After that each movement of the particle can be moved with update data method, and like above it can be done 19 times or as long as particle is no longer even visible on the coordinate grid. To keep this code simple there is nothing preventing values going over -1 or 1, but implementing such “guard” is out of scope of this example. Now because updating both the X and Y-axis speed using seperate speed algorithms is not efficient, there is a way to make one separate variable for speed and another for direction. But how can be degrees used for setting direction?
+When an object is created from this class, a constructor sets values to random using the same algorithms described on previous header. After that each movement of the particle can be done with update data method, and like above it can be done 19 times or as long as particle is no longer even visible on the coordinate grid. To keep this code simple there is nothing preventing values going over 1 or -1, but implementing such “guard” is out of scope of this example. Now because updating both the X and Y-axis speed using seperate speed algorithms is not efficient, there is a way to make one separate variable for speed and another for direction. But how can be degrees used for setting direction?
 
-Answer for that is to **set direction is using something called radian**, it is a system where 360 degrees is 2 multiplied by pi. Since pi is 3.14159265358979323846 then the 6.28318530717958647692 is equal to 360 degrees. You can read more about radian [here][radian]. Radian system is used in mathematical situations like this because it is more flexible than just using regular [degrees][degree]. Algorithm for random direction for each particle would be:
+Answer for that is to **set direction is using something called radian**, it is a system where 360 degrees is same as 2 multiplied by pi. Since pi is 3.14159265358979323846 then the 6.28318530717958647692 equals to 360 degrees in radian system. You can read more about radian [here][radian]. Radian system is used in mathematical situations like this because it is more flexible than just using regular [degrees][degree]. Algorithm for random direction for each particle would be:
 ```cpp
 particle_direction = (2 * M_PI * rand()) / RAND_MAX
 ```
-Where M_PI is value of pi with 20 digits as stated above, rand() and RAND_MAX the same as before when defining random values for position and speed. And yet again here is 20 particle objects with each their own directions calculated with this algorithm and for reference also in degrees:
+Where M_PI is value of pi with 20 digits as stated above, rand() and RAND_MAX the same as before when defining random values for position and speed. And yet again here is 20 particle objects with each their own directions calculated with this algorithm and for reference also presented in degrees:
 
 |Particle # | Radians | Degrees |
 |-|-|-|
@@ -223,7 +223,7 @@ Where M_PI is value of pi with 20 digits as stated above, rand() and RAND_MAX th
 | 18 | 2.83417 | 162.38597942°|
 | 19 | 0.100518 | 5.7592571651°|
 
-For example particle #0 is travelling to 3.47482 radians which is 199.09252057 degrees. This can calculated by this function: degrees = α(radians) × 180 degrees / pi. So how are these radians converted into travelling motion on the screen? We can update particle class to look like this:
+For example particle #0 is travelling to 3.47482 radians which is 199.09252057 degrees. This can calculated by this function: degrees = α(radians) × 180 degrees / pi. So how are these radians converted into travelling motion on the screen? First updating particle class to include radian directions:
 ```cpp
 class Particle {
 	//Data members
@@ -234,14 +234,14 @@ private:
 	double particle_speed;
 	double particle_direction;
 
-//Data methods
+	//Data methods
 public:
-//Constructor that sets particle in random position and defines random speed and direction for them
+	//Constructor that sets particle in random position and defines random speed and direction for them
 	Particle(){
-particle_xpos = ((2.0 * rand()) / RAND_MAX) - 1;
+	particle_xpos = ((2.0 * rand()) / RAND_MAX) - 1;
 	particle_ypos = ((2.0 * rand()) / RAND_MAX) - 1;
 
-particle_direction = (2 * M_PI * rand()) / RAND_MAX;
+	particle_direction = (2 * M_PI * rand()) / RAND_MAX;
 	particle_speed = (0.001 * rand()) / RAND_MAX;
 
 }
@@ -256,9 +256,9 @@ particle_direction = (2 * M_PI * rand()) / RAND_MAX;
 
 }; //end of class definition
 ```
-Going over how the new update class works. Instead of having two different data members for speed in X- and Y-axis now there is single data member for speed and one for direction. And because there is no longer need to use negative speed values -1 from the algorithm can be also dropped. Update method has changed from just updating particle position depending on the speed data member to first calculating in which direction the particle starts moving using cos and sin functions and then multiplying it by the speed. This gives answer to which directions on X- and Y-axis and how fast the particle starts moving. To further demonstrate cos and sin functions work and what values do they return, here is picture for starters:
+Going over how the new update class works. Instead of having two different data members for speed in X- and Y-axis now there is single data member for speed and one for direction. And since there is no longer need to use negative speed values to go backwards on a grid, -1 can be also discarded from the previous algorithm. Update method has changed from just updating particle position depending on the speed data member, to first calculating in which direction the particle starts moving using cos and sin functions and then multiplying it by the speed. This gives answer to which directions on X- and Y-axis and how fast the particle starts moving. To further demonstrate cos and sin functions work and what values do they return, here is picture for starters:
 ![Cartesian coordinate system, cos and sin](https://github.com/sorhanp/particlefire-revision/blob/master/docs/assets/coord_to_cossin.svg)
-To recap the center point is at (X:0, Y:0). The circle drawn on picture above has a radius of 1, so the rightmost point of the circle is (X:1, Y:0), the top is (X:0, Y:1), the leftmost is (X:-1, Y:0), and the bottom is (X:0, Y:-1). Do notice however, that this graph differs from Cartesian coordinate system graph earlier, since in this picture center point represents a particle’s center, rather than center of a screen. Also do remember, that when using [unit circle][unit_circle] these rules of thumb apply: 
+To recap the center point is at (X:0, Y:0). The circle drawn on picture above has a radius of 1, so the rightmost point of the circle is (X:1, Y:0), the top is (X:0, Y:1), the leftmost is (X:-1, Y:0), and the bottom is (X:0, Y:-1). Do notice however, that this graph differs from Cartesian coordinate system graph earlier, since in this graph’s center point represents a particle’s center, rather than center of a screen. Also do remember, that when using [unit circle][unit_circle] these rules of thumb apply: 
 * 0 degrees or 0 rad is at rightmost position, in coordinates X:1 and Y:0.
 * 90 degrees or 0.5 * pi rad is at topmost position, in coordinates X:0 and Y:1.
 * 180 degrees or pi rad is at leftmost position, in coordinates X:-1 and Y:0.
@@ -275,7 +275,7 @@ So what does functions [cos][cos] and [sin][sin] do? In short they return the si
 To further illustrate this, lets continue using particle_direction data member with a value of 3.47482 radian, which is 199.09252057 degrees. With this value cos(particle_direction) returns value -0.94499162 on X-axis and sin(particle_direction) returns value -0.32709454 on Y-axis. Now if you position these values inside the coordinates it would mean that particle would move to left and slightly down from its current position:
 ![Cartesian coordinate system, cos and sin, result](https://github.com/sorhanp/particlefire-revision/blob/master/docs/assets/coord_to_cossin_result.svg)
 
-Here is an example run of very fast (with 0.01 multiplier to speed and random generated number of 24864) of the particle moving to 3.47482 radian, and for the sake of an example, from middle of the of the grid (position X:0, Y:0):
+Here is an example run of very fast (with 0.01 multiplier to speed and random generated number of 24864) of the particle moving to 3.47482 radian, and for the sake of an example, from middle of the of the grid (position X:0, Y:0).
 
 |Update # | X-axis | Y-axis|
 |-|-|-|
@@ -302,7 +302,7 @@ Here is an example run of very fast (with 0.01 multiplier to speed and random ge
 |20|-0.143414237737236|-0.049640666784021|
 
 
-And finally example in drawn to grid:
+And finally example in drawn to grid, in this example grid is coordinate graph that displays where the particle moves on the screen::
 ![Cartesian coordinate system, cos and sin](https://github.com/sorhanp/particlefire-revision/blob/master/docs/assets/coord_to_cossin_example.svg)
 
-To see how this is implemented on this project please check out [Particle.h and Particle.cpp on this wiki][wiki_particle]. or straight from source code at [repo page][repo_main].
+To see how this is implemented on this project please check out [Particle.h and Particle.cpp on this wiki][wiki_particle] or straight from source code at [repo page][repo_main].
