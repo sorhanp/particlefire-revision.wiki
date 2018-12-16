@@ -1,5 +1,8 @@
+[SDL]:https://www.libsdl.org/
 [Cartesian_system]:https://en.wikipedia.org/wiki/Cartesian_coordinate_system
 [rand]:http://www.cplusplus.com/reference/cstdlib/rand/
+[flipbook]:https://en.wikipedia.org/wiki/Flip_book
+[boxblur]:https://github.com/sorhanp/particlefire-revision/wiki/Box-blur
 [radian]:https://en.wikipedia.org/wiki/Radian
 [degree]:https://en.wikipedia.org/wiki/Degree_(angle)
 [unit_circle]:https://en.wikipedia.org/wiki/Unit_circle
@@ -9,7 +12,9 @@
 [repo_main]:https://github.com/sorhanp/particlefire-revision
 
 ### Position
-In the Particle Fire Simulation Revision positioning of each pixel is done using [Cartesian coordinate system][Cartesian_system]. Here is an graph of coornidates used in this program:
+In the Particle Fire Simulation Revision positioning of each particle is done using [Cartesian coordinate system][Cartesian_system]. Even though the program itself uses [SDL-library][SDL], the concepts presented here are not depended on the graphics library. Any graphics library, that has ability to do pixel access, can be used. 
+
+So let's get going. Here is an graph of coordinates used in this program:
 ![Cartesian coordinate system](https://github.com/sorhanp/particlefire-revision/blob/master/docs/assets/cartesian_coord.svg)
 
 Both the Y-axis (the line in the middle that goes from top to bottom) and the X-axis (the line in the middle that goes from left to right) are in range of 1 to -1 where the topmost value of Y-axis’s is 1 and the rightmost value is X-axis’s is 1. While -1 being Y-axis’s bottom-most value and X-axis’s leftmost value.
@@ -21,7 +26,7 @@ double particle_xpos = ((2.0 * rand()) / RAND_MAX) - 1;
 //Random position for Y-axis:
 double particle_ypos = ((2.0 * rand()) / RAND_MAX) - 1;
 ```
-Where [rand][rand] is a pseudo-random integral value between ​0​ and 32767, thus RAND_MAX being the maximum value 32767. In short random number between 0 and 32767 is divided by 32767. After that the result is multiplied by 2.0 so that the result is converted to floating point numbers and then one last -1 so that the values range on1 and -1 on our coordinate system. Here is an example of of twenty particle objects (elements ranging from 0 to 19) position calculated with above algorithm:
+Where [rand][rand] is a pseudo-random integral value between ​0​ and 32767, thus RAND_MAX being the maximum value 32767. In short random number between 0 and 32767 is divided by 32767. After that the result is multiplied by 2.0 so that the final outcome is converted to floating point numbers and then one last -1 so that the values range on 1 and -1 according the coordinate system presented above. Here is an example of of twenty particle object’s (elements ranging from 0 to 19) position calculated with above algorithm:
 
 |Particle #|X-axis|Y-axis|
 |-|-|-|
@@ -46,10 +51,10 @@ Where [rand][rand] is a pseudo-random integral value between ​0​ and 32767, 
 | 18 | -0.0435098 | -0.830141|
 | 19 | -0.928602 | 0.755418|
 
-As can be seen none of the values go over the -1 to +1 range. To further demonstrate how each of the particles are set, here is an graph that demonstrates their position on the coordinate system:
+As can be seen none of the values go over the 1 to -1 range. To further demonstrate how each of the particles are set, here is an graph that displays their position on the coordinate system:
 ![Cartesian coordinate system, dotted](https://github.com/sorhanp/particlefire-revision/blob/master/docs/assets/cartesian_coord_dots.svg)
 
-Now, to change these coordinate positions to pixel position one more algorithm needs to be executed:
+Now, to change these coordinate positions to pixel position on the screen one more algorithm needs to be executed:
 ```cpp
 int pixel_x = (particle_xpos + 1) * SCREEN_WIDTH / 2;
 int pixel_y = (particle_ypos + 1) * SCREEN_HEIGHT / 2;
@@ -79,19 +84,19 @@ Let’s assume that resolution width is 1280 and height 720, when previous coord
 | 18 | 612 | 61|
 | 19 | 46 | 632|
 
-So how the coordinate to resolution values algorithm works? First, one is added to value in variable particle_xpos because when turning coordinates from range of -1 to +1 to resolution pixel values there cannot be negative numbers, since values would go out of the screen. Adding changes values so that they are converted to range of 0 to 2. After that they are multiplied by screen width or height depending on the axis and finally divided by two to again make sure that the values are within resolution range.
+So how the coordinate to resolution values algorithm works? First, 1 is added to values in both variable particle_xpos and particle_xpos, because when turning coordinates from range of 1 to -1 to resolution pixel values, there cannot be negative numbers, since those values would go out of the screen. With this little addition values are changed so that they are converted to range of 2 to 0. After that they are multiplied by screen width or height depending on the axis and finally divided by two to again make sure that the values are within resolution range.
 
-For last example, going over how the whole positioning works, by selecting one random number between 0 and 32767 my generator gave me number 12226. Let's say that this is the x-axis of resolution of 1920 in width and 1080 in height. Value 12226 is then divided by RAND_MAX 32767, which equals to 0.3731192968535417. This is then multiplied by 2 resulting 0.7462385937070833. Finally we reduce it by 1 resulting -0.2537614062929167. This is the coordinate on the Cartesian coordinate system. To change this to resolution value, 1 is added solution of first algorithm resulting again 0.7462385937070833. This is then multiplied by 1920 resulting 1432.7780999176 and finally divided by 2, which in turn is 716.3890499588. Since value is stored in the integer variable the decimals after the dot are discarded and the final value is 716 in x-axis.
+For last example, going over how the whole positioning works, by selecting one random number between 0 and 32767, generator gave me number 12226. Let's say that this is the x-axis of resolution of 1920 in width and 1080 in height. Value 12226 is then divided by RAND_MAX 32767, which equals to 0.3731192968535417. This is then multiplied by 2 resulting 0.7462385937070833. Finally we reduce it by 1 resulting -0.2537614062929167. This is the coordinate on the Cartesian coordinate system. To change this to resolution value, 1 is added solution of first algorithm resulting again 0.7462385937070833. This is then multiplied by 1920 resulting 1432.7780999176 and finally divided by 2, which in turn is 716.3890499588. Since value is stored in the integer variable the decimals after the dot are discarded and the final value is 716 in x-axis. Now the same can be repeated to Y-axis, but of course that would need another random number and the conversion to pixel is done with 1080 rather than 1920.
 
 ### Movement
-Now you understand how particles are placed on the coordinate system, so how about making particles move utilizing the same system? By adding variables to horizontal and vertical movement of particles. Basically when movement is done particle’s position value is changed so subtly that it seems to human eye that it is moving from one part of the screen to another. What is really happening is that when new frame is drawn on the screen, the particle Y- and X- axis position is ever slightly changed so that it is seems like smooth movement when the screen updated in 30 or 60 times per second. Algorithm for calculating new position begins by getting values by which the particle is moving, the so called speed:
+Now you should understand how particles are placed on the coordinate system, so how about making particles move utilizing the very same system? This can be done by adding variables to horizontal and vertical movement of particles. Basically when movement is done particle’s position value is changed so subtly that it seems to human eye that it appears to be moving from one part of the screen to another. What is really happening is that when new frame is drawn on the screen. Think of it as when you draw a animation on couple of pages on a [flipbook][flipbook] where the pages change so suddenly that it seems like movement. Like with flipbook, we are at the basics of animation here with particle movement also. The particle X- and Y- axis position is ever slightly changed so that it is seems like smooth movement when the screen updated in 30 or 60 times per second. Algorithm for calculating new position begins by getting values by which the particle is moving, the so called speed:
 ```cpp
 //Calculate the movement speed on X-axis
 particle_xSpeed = 0.001 * (((2.0 * rand())/RAND_MAX) -1);
 //Calculate the movement speed on Y-axis
 particle_ySpeed = 0.001 * (((2.0 * rand())/RAND_MAX) -1);
 ```
-There is one part (2.0 * rand())/RAND_MAX) -1) that is the same algorithm as when setting the position of particles, this is done because otherwise values would be totally different and the particle’s movement would not smooth, but rather uneven, even jumping from top of the screen to the bottom in one millisecond. To set a new particle position relatively close to the old one, the speed algorithm has multiplication by 0.001 at the end.
+There is one part (2.0 * rand())/RAND_MAX) -1) that is the same algorithm as setting the position of particle, this is done because otherwise values would be totally different and the particle’s movement would not smooth, but rather uneven, even jumping from top of the screen to the bottom in one millisecond or being out of bounds of the grid. New position must still be inside the 1 to -1 range that is set on the coordinate system used here. To set a new particle position relatively close to the old one, the speed algorithm has multiplication by 0.001 on both axises.
 
 Here is an example speeds of of twenty particle objects (elements ranging from 0 to 19) calculated with algorithm presented previously:
 
@@ -118,14 +123,14 @@ Here is an example speeds of of twenty particle objects (elements ranging from 0
 | 18 | -0.0014473 | -0.00113466|
 | 19 | -0.00059915 | 0.000740988|
 
-But how these speed values are used to move the particles around? Answer is simply adding them to particle’s position like so:
+As can be seen these values are rather small, but that is really the purpose as said, rapid movement doesn’t look smooth to human eye. But how these speed values are used to move the particles around? Answer is simply adding them to particle’s position like so:
 ```cpp
 //Set new position on the screen for X-axis
 particle_xpos += particle_xSpeed;
 //Set new position on the screen for Y-axis
 particle_ypos += particle_ySpeed;
 ```
-To demonstrate this, I have selected particle #8 that is positioned at 0.286918 on x-axis and at 0.880185 on y-axis. For speed I have selected particle #2’s speed for this example. So particle #8 will travel at -0.00199384 on x-axis and at -0.000478084 y-axis. Here is what it looks like on table when the position is upgraded 19 times:
+To demonstrate this, I have selected particle #8 that is positioned at 0.286918 on x-axis and at 0.880185 on y-axis. For speed I have selected particle #2’s speed for this example. So particle #8 will travel at speed of -0.00199384 on x-axis and at -0.000478084 y-axis. Here is what it looks like on table when the position is upgraded 19 times:
 
 |Update #|X-axis|Y-axis|
 |-|-|-|
@@ -150,10 +155,11 @@ To demonstrate this, I have selected particle #8 that is positioned at 0.286918 
 | 19 | 0.25102888 | 0.871579488|
 | 20 | 0.24903504 | 0.871101404|
 
-Here is that same pattern in graph format, starting from top left and final update being on the lower right:
+Here is that same pattern in graph format, starting from top right and final update being on the lower left:
 ![Cartesian coordinate system, movement](https://github.com/sorhanp/particlefire-revision/blob/master/docs/assets/cartesian_coord_dots_movement.svg)
 
-Even if this works and it can be used doesn’t mean it is completely efficient. In next header class for particle will be build and make the code even more elegant.
+Even if this works and it can be used, doesn’t mean it is completely efficient. In next header, class for particle will be build and make the code even more elegant. Do also notice, that if there is nothing removing the old particle position from the screen after updating the position then rather than single particle moving from one position to another, a line is drawn like in the example grid above. There are many methods for doing that and one of them is [blurring][boxblur] that is also presented on this program. You could also used graphics library function to draw a blank screen after every position change.
+
 
 ### Building a particle class and directions using radians
 According to what we have learned so far particle class would look like this:
