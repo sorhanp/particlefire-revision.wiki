@@ -256,23 +256,23 @@ public:
 
 }; //end of class definition
 ```
-Going over how the new update class works. Instead of having two different data members for speed in X- and Y-axis now there is single data member for speed and one for direction. And since there is no longer need to use negative speed values to go backwards on a grid, -1 can be also discarded from the previous algorithm. Update method has changed from just updating particle position depending on the speed data member, to first calculating in which direction the particle starts moving using cos and sin functions and then multiplying it by the speed. This gives answer to which directions on X- and Y-axis and how fast the particle starts moving. To further demonstrate cos and sin functions work and what values do they return, here is picture for starters:
+Going over how the new update class works. Instead of having two different data members for speed in X- and Y-axis now there is single data member for speed and one for direction. And since there is no longer need to use negative speed values to go backwards on a grid, -1 can be also discarded from the previous algorithm. Update method has changed from just updating particle position depending on the speed data member, to calculating how fast particle is moving in relation to both x- and x-axis. To further demonstrate cos and sin functions work and what values do they return, here is picture for starters:
 ![Cartesian coordinate system, cos and sin](https://github.com/sorhanp/particlefire-revision/blob/master/docs/assets/coord_to_cossin.svg)
-To recap the center point is at (X:0, Y:0). The circle drawn on picture above has a radius of 1, so the rightmost point of the circle is (X:1, Y:0), the top is (X:0, Y:1), the leftmost is (X:-1, Y:0), and the bottom is (X:0, Y:-1). Do notice however, that this graph differs from Cartesian coordinate system graph earlier, since in this graph’s center point represents a particle’s center, rather than center of a screen. Also do remember, that when using [unit circle][unit_circle] these rules of thumb apply: 
+To recap the center point is at (X:0, Y:0). The circle drawn on picture above has a radius of 1, so the rightmost point of the circle is (X:1, Y:0), the top is (X:0, Y:1), the leftmost is (X:-1, Y:0), and the bottom is (X:0, Y:-1). Do notice however, that this graph differs from Cartesian coordinate system graph earlier, since in this graph’s center point represents a particle’s center, rather than center of a screen. Also do remember, that when using [unit circle][unit_circle] 0 rad is at rightmost position and that also these rules of thumb apply: 
 * 0 degrees or 0 rad is at rightmost position, in coordinates X:1 and Y:0.
 * 90 degrees or 0.5 * pi rad is at topmost position, in coordinates X:0 and Y:1.
 * 180 degrees or pi rad is at leftmost position, in coordinates X:-1 and Y:0.
 * 270 degrees or 1.5 * pi rad is at bottom-most position, in coordinates X:0 and Y:-1.
 * After full circle 360 degrees is 2 * pi rad, again at rightmost position and coordinates X:1 and Y:0.
 
-So what does functions [cos][cos] and [sin][sin] do? In short they return the sine and cosine of an angle of radians inputted to them in range of 1 to -1. Cos is used to calculate x-axis and sin to y-axis from radian. If we take the values from rules of thumb above and convert them to angles here are the results in same order:
-* cos( 0 rad ) = 1, sin( 0 rad ) = 0
+So 0.5 * pi, pi ..etc. are in relation to rightmost position on x-axis. So what does functions [cos][cos] and [sin][sin] do? In short they return the sine and cosine of an angle of radians inputted to them in range of 1 to -1. Cos is used to calculate x-axis and sin to y-axis from radian. If we take the values from rules of thumb above and convert them to angles here are the results in same order:
+* cos( 0 ) = 1, sin( 0 ) = 0
 * cos(  0.5 * pi ) = 0, sin( 0.5 * pi ) = 1
 * cos( pi ) = -1, sin( pi ) = 0
 * cos( 1.5 * pi ) = 0, sin( 1.5 * pi ) = -1
 * cos( 2 * pi ) = 1, sin( 2 * pi ) = 0
 
-To further illustrate this, lets continue using particle_direction data member with a value of 3.47482 radian, which is 199.09252057 degrees. With this value cos(particle_direction) returns value -0.94499162 on X-axis and sin(particle_direction) returns value -0.32709454 on Y-axis. Now if you position these values inside the coordinates it would mean that particle would move to left and slightly down from its current position:
+To further illustrate this, let's continue using particle_direction data member with a value of 3.47482 radian, which is 199.09252057 degrees. With this value cos(particle_direction) returns value -0.94499162 on X-axis and sin(particle_direction) returns value -0.32709454 on Y-axis. Now if you position these values inside the coordinates it would mean that particle would move to left and slightly down from its current position:
 ![Cartesian coordinate system, cos and sin, result](https://github.com/sorhanp/particlefire-revision/blob/master/docs/assets/coord_to_cossin_result.svg)
 
 Here is an example run of very fast (with 0.01 multiplier to speed and random generated number of 24864) of the particle moving to 3.47482 radian, and for the sake of an example, from middle of the of the grid (position X:0, Y:0).
