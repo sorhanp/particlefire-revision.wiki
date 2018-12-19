@@ -149,7 +149,7 @@ pixel_buffer[(y_pixel * screen_width_) + x_pixel] = color;
 ```
 Above code example creates [pointer][pointer] called pixel_buffer that points to array of 32 bit integers that is a size of every pixel of a screen. Comments include two resolution values 1024x768 and 1920x1080 so for sake of example here is calculated array sizes for both cases. With former values array would be 786432 and in the latters case 2073600. Finally the color value is saved inside one of the element in an array that is determined inside y_pixel- and x_pixel-variable. Algorithm for accessing pixels being (y_pixel * screen_width_) + x_pixel rather than just y_pixel * x_pixel is because otherwise there would be no way to access first elements. To illustrate this, take a look at following table that is for resolution that has a width of 800 pixels and height of 600 pixels. Each of table element represent one pixel on the screen.
 
-| &#129095; Height | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | -------|
+| &#129095; Height | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |Width &#129094; | X:0 | X:... | X: 200 | X:...| X:400 | X:...| X:600 | X:...| X:800|
 | Y:0 |
@@ -175,7 +175,7 @@ pixel_buffer[(y_pixel * screen_width_) + x_pixel] = color;
 ```
 And the result looking like this, when the pixel values is drawn on the screen:
 
-| &#129095; Height | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | -------|
+| &#129095; Height | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |Width &#129094; | X:0 | X:... | X: 200 | X:...| X:400 | X:...| X:600 | X:...| X:800|
 | Y:0 |
