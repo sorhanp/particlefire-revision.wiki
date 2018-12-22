@@ -61,7 +61,7 @@ These loops and the syntax inside them go through the each neighboring pixel and
 | rows &#129094; cols  &#129095; | **-1** | **0** | **1**|
 |:-:|:-:|:-:|:-:|
 | **-1** | Pixel that is one pixel up and left from the current | Pixel that is one pixel up from the current | Pixel that is one pixel up and right from the current|
-| **0** | Pixel that is one pixel left from the current | &#129156; &#129153; &#129157; <br> &#129152; Current pixel position &#129154; <br> &#x1f887; &#129155; &#129158; | Pixel that is one pixel right from the current|
+| **0** | Pixel that is one pixel left from the current | &#129156; &#129153; &#129157; <br/> &#129152;Current pixel position&#129154; <br/> &#x1f887; &#129155; &#129158; | Pixel that is one pixel right from the current|
 | **1** | Pixel that is one pixel down and left from the current | Pixel that is one pixel down from the current | Pixel that is one pixel down and right from the current|
 
 While inside the blurring loops, current_y and current_x -variables are used to access eight neighboring pixels by taking one step to each direction on a two dimensional plane, and saving the color value of that pixel to variable known as color. To further demonstrate here is another table with real pixel values. The same 800 pixels in width and 600 pixels in height are used but this time the resolution loops have iterated to middle of the screen, meaning that y is at value 300 and x at 400. Blurring loops are then gaining access following pixel values: 
