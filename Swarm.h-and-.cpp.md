@@ -1,3 +1,10 @@
+# Table of Contents
+1. [Swarm.h](#swarmh)
+2. [Constructor](#Constructor)
+3. [ReadSettings](#ReadSettings)
+4. [Update(int elapsed)](#Updateint-elapsed)
+5. [SetParticleColorValue(int elapsed)](#setparticlecolorvalueint-elapsed)
+
 ### Swarm.h
 ```cpp
 //Header guards for SWARM_H_
@@ -116,30 +123,6 @@ namespace particlefire {
 	}
 ```
 
-### SetParticleColorValue
-```cpp
-	//Method for setting particle's color value
-	void Swarm::SetParticleColorValue(int elapsed)
-	{
-
-		//These three variables are used to store value from algorithm that vary the number between 0 - 255 where 0 is complete black and 255 is complete white.
-		//Their value changes during programs run depending on the setting from the each _speed_-variable.
-		unsigned char red((unsigned char)((1 + sin(elapsed * red_speed_)) * 128));
-		unsigned char green((unsigned char)((1 + sin(elapsed * green_speed_)) * 128));
-		unsigned char blue((unsigned char)((1 + sin(elapsed * blue_speed_)) * 128));
-
-		//Loop that goes through every particle on the screen and sends the values to SetPixel-function so that they can be drawn on the screen
-		for (int i = 0; i < nparticles_; i++) {
-
-			//Store particles position to variables x and y in pixel format
-			int x((m_particles[i].GetXpos() + 1) * particlefire::Screen::screen_width_ / 2);
-			int y(m_particles[i].GetYpos() * particlefire::Screen::screen_width_ / 2 + particlefire::Screen::screen_height_ / 2);
-
-			//Call SetPixel on each loop on each particle
-			particlefire::Screen::SetPixel(x, y, red, green, blue);
-		}
-	}
-```
 ### Update(int elapsed)
 ```cpp
 //Method for updating particles
@@ -156,5 +139,30 @@ namespace particlefire {
 
 		//Store the elapsed time to variabe so that next run it can be calculated again with correct values.
 		m_lastTime = elapsed;
+	}
+```
+
+### SetParticleColorValue(int elapsed)
+```cpp
+	//Method for setting particle's color value
+	void Swarm::SetParticleColorValue(int elapsed)
+	{
+
+		//These three variables are used to store value from algorithm that vary the number between 0 - 255 where 0 is complete black and 255 is complete white.
+		//Their value changes during programs run depending on the setting from the each _speed_-variable.
+		Uint8 red((unsigned char)((1 + sin(elapsed * red_speed_)) * 128));
+		Uint8 green((unsigned char)((1 + sin(elapsed * green_speed_)) * 128));
+		Uint8 blue((unsigned char)((1 + sin(elapsed * blue_speed_)) * 128));
+
+		//Loop that goes through every particle on the screen and sends the values to SetPixel-function so that they can be drawn on the screen
+		for (int i = 0; i < nparticles_; i++) {
+
+			//Store particles position to variables x and y in pixel format
+			int x((m_particles[i].GetXpos() + 1) * particlefire::Screen::screen_width_ / 2);
+			int y(m_particles[i].GetYpos() * particlefire::Screen::screen_width_ / 2 + particlefire::Screen::screen_height_ / 2);
+
+			//Call SetPixel on each loop on each particle
+			particlefire::Screen::SetPixel(x, y, red, green, blue);
+		}
 	}
 ```
