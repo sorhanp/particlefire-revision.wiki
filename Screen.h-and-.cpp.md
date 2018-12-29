@@ -1,3 +1,14 @@
+# Table of Contents
+1. [Screen.h](#screenh)
+2. [Constructor](#Constructor)
+3. [ReadConfig](#ReadConfig)
+4. [Init()](#Init)
+5. [SetPixel(int x, int y, Uint8 red, Uint8 green, Uint8 blue)](#setpixelint-x-int-y-uint8-red-uint8-green-uint8-blue)
+6. [ApplyBoxBlur()](#ApplyBoxBlur)
+7. [UpdateScreen()](#UpdateScreen)
+8. [ProcessEvents()](#ProcessEvents)
+9. [LimitFPS(int elapsed)](#LimitFPSint-elapsed)
+
 ### Screen.h
 ```cpp
 //Header guards for SCREEN_H_
@@ -226,30 +237,31 @@ namespace particlefire {
 
 ### ApplyBoxBlur()
 ```cpp
-	//Method for blurring the particles
+//Method for blurring the particles
 	void Screen::ApplyBoxBlur() {
 		//Algorithm for applying boxblur. For more detailed explanation, please read the documentation
 		for (int y = 1; y < screen_height_ - 1; y++) {
 			for (int x = 1; x < screen_width_ - 1; x++) {
-				int red_total(0);
-				int green_total(0);
-				int blue_total(0);
+				Uint32 red_total(0);
+				Uint32 green_total(0);
+				Uint32 blue_total(0);
 
 				for (int col = -1; col <= 1; col++) {
 					for (int row = -1; row <= 1; row++) {
 						int current_y(y + col);
 						int current_x(x + row);
-
+						
 						Uint32 color(m_buffer[current_y * screen_width_ + current_x]);
 
-						Uint8 red(color >> 16);
-						red_total += red;
-						
-						Uint8 green(color >> 8);
-						green_total += green;
-						
 						Uint8 blue(color);
 						blue_total += blue;
+
+						color >>=8;
+						Uint8 green(color);
+						green_total += green;
+
+						color >>=8;
+						red_total += color;
 
 					}
 				}
