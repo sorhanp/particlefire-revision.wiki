@@ -11,6 +11,6 @@
 		* [Position and movement](https://github.com/sorhanp/particlefire-revision/wiki/Position-and-movement)
 		* [Color](https://github.com/sorhanp/particlefire-revision/wiki/Color)
 	* [Box blur](https://github.com/sorhanp/particlefire-revision/wiki/Box-blur)
-	* [Limiting framerate](https://github.com/sorhanp/particlefire-revision/wiki/Limiting-framerate)
+	* [Limiting frame rate](https://github.com/sorhanp/particlefire-revision/wiki/Limiting-frame-rate)
 * [Performance overview](https://github.com/sorhanp/particlefire-revision/wiki/Performance-overview)
 * [Screenshots of the program](https://github.com/sorhanp/particlefire-revision/wiki/Screenshots-of-the-program)
