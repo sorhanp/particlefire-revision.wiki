@@ -34,7 +34,7 @@
 2. [Swarm-object](#Swarm-object)
 3. [Setting particles colors and elapsed-variable](#Setting-particles-colors-and-elapsed-variable)
 4. [Updating the particle objects](#Updating-the-particle-objects)
-5. [Effects via blurring and updating the screen](#Effects-via-blurring-and-updating-the-screen)
+5. [After effects via blurring and updating the screen](#After-effects-via-blurring-and-updating-the-screen)
 6. [Checking for user input and limiting the performance](#Checking-for-user-input-and-limiting-the-performance)
 
 ### Overview of game loop
