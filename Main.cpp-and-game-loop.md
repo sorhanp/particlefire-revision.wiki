@@ -28,8 +28,15 @@
 [screen_limitfps]:https://github.com/sorhanp/particlefire-revision/wiki/Screen.h-and-.cpp#limitfpsint-elapsed
 [limit_fps]:https://github.com/sorhanp/particlefire-revision/wiki/Limiting-framerate
 
-### Overview and game loop
+# Table of Contents
+1. [Overview of game loop](#Overview-of-game-loop)
+2. [Swarm-object](#Swarm-object)
+3. [Setting particles colors and elapsed-variable](#Setting-particles-colors-and-elapsed-variable)
+4. [Updating the particle objects](#Updating-the-particle-objects)
+5. [Effects via blurring and updating the screen](#Effects-via-blurring-and-updating-the-screen)
+6. [Checking for user input and limiting the performance](#Checking-for-user-input-and-limiting-the-performance)
 
+### Overview of game loop
 Here is the main.cpp-file that has the game loop of the program.
 ```cpp
 //Include C++ system libraries
@@ -134,7 +141,7 @@ m_ypos += yspeed * interval;
 ```
 Since every particle object has it own direction and speed stored in their data members. After update data method is run, each of the particle object is going to travel to varying locations with varying speed. Since all the particle objects are initialized in the middle at the beginning of the program, the first second seems that particles explode from the middle of the screen to outwards in all direction before setting up as a fiercely burning fire.
 
-### After effects via blurring and updating the screen
+### Effects via blurring and updating the screen
 For finishing visualizing touch, a type of [blurring effect][blur_wiki] is applied to make particles leave a vanishing trail behind them, so that they don’t fill their travelling path with color applied to them. Data method for this is found Screen class and it is known as [ApplyBoxBlur][screen_applyboxblur]. How it works is documented [here][box_blur]. Now that all the calculations are done, positions changed and effects applied it is finally time to update the screen the reflect these changes by calling the [UpdateScreen][screen_UpdateScreen] data method. This method updates the texture previously created on screen initialization. Before drawing the newly updated texture new pixel information needs to be loaded from buffer to texture and then the old texture erased from renderer. After all that is done finally new texture may be placed to renderer and the image on the screen is updated to highlight all the changes done in the previous data methods. All this happens via SDL-function calls SDL_UpdateTexture, SDL_RenderClear, SDL_RenderCopy and SDL_RenderPresent in this order.
 
 ### Checking for user input and limiting the performance
