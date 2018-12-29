@@ -1,3 +1,9 @@
+# Table of Contents
+1. [Particle.h](#Particleh)
+2. [Constructor](#Constructor)
+3. [Init()](#Init)
+4. [UpdatePosition(int interval)](#updatepositionint-interval)
+
 ### Particle.h
 ```cpp
 //Header guards for PARTICLE_H_
