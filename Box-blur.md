@@ -8,8 +8,7 @@
 [screen_boxblur]:https://github.com/sorhanp/particlefire-revision/wiki/Screen.h-and-.cpp#applyboxblur
 [repo]:https://github.com/sorhanp/particlefire-revision
 
-
-Before reading this entry, I recommend that you take a look at [color concept explanation][color], since box blur is pretty much continuation of concepts presented. This wiki still links to part of color concept explanation pages when it is really necessary to know something from previous entries. Moving on the task at hand, what is box blur? Rather than displaying particles **bare**, a [box blur effect][boxblur] is used to mask particle traveling to make them appear even more *smooth* and have particle leave nice looking trail effect behind them while they move. Again picture, or this case moving pictures, are worth than thousand words. Here is particles moving without any blurring effect:
+Before reading this entry, it is recommended taking a look at [color concept explanation][color], since box blur is pretty much continuation of concepts presented there. This wiki still links to part of color concept explanation pages when it is really necessary to know something from previous entries. Moving on the task at hand, what is box blur? Rather than displaying particles **bare**, a [box blur effect][boxblur] is used to mask particle traveling to make them appear even more *smooth* and have particle leave nice looking trail effect behind them while they move. Again picture, or this case moving pictures, are worth than thousand words. Here is particles moving without any blurring effect:
 
 ![Particles without blurring](https://github.com/sorhanp/particlefire-revision/blob/master/docs/assets/Particles_without_blur.gif)
 
@@ -44,7 +43,7 @@ int green_total(0);
 int blue_total(0);
 ```
 
-These variables are designed to hold the total of whopping nine different pixel’s color values by channel. If you are not familiar how RGB-color and color channels work refer to [this wiki page][color_channels], which has nice example and explanation of colors when working with C++. After color variable initialization, the program goes through yet another two loops:
+These variables are designed to hold the total of whopping nine different pixel’s color values by channel. If not familiar how RGB-color and color channels work refer to [this wiki page][color_channels], which has nice example and explanation of colors when working with C++. After color variable initialization, the program goes through yet another two loops:
 ```cpp
 //using #include <stdint.h> to make sure that variables are fixed size
 for (int col = -1; col <= 1; col++) {
@@ -127,4 +126,4 @@ uint8_t blue(blue_total / 9);
 Why is the final result divided by 9 then? To quote Wikipedia’s Box blur-article:
 >... in which each pixel in the resulting image has a value equal to the average value of its neighboring pixels in the input image.
 
-Since blurring loop saves 8 neighboring pixels plus the current pixels color channel values to red_total, green_total and blue_total -variables, the average of these is calculated by dividing them by 9. Then final step is to draw these blurred elements to screen. Since this entry is general purpose so I will not go into detail how exactly use SDL-library to draw elements on the screen. For that I suggest you to take a look at [Pixel setting method of Screen class][screen_setpixel] and also how the box blur is implemented on [Box blurring method of Screen class][screen_boxblur] of the project and of course the at the source code itself at [repo page][repo].
+Since blurring loop saves 8 neighboring pixels plus the current pixels color channel values to red_total, green_total and blue_total -variables, the average of these is calculated by dividing them by 9. Then final step is to draw these blurred elements to screen. Since this entry is general purpose so this wiki will not go into detail how exactly use SDL-library to draw elements on the screen. For that it is suggested to take a look at [Pixel setting method of Screen class][screen_setpixel] and also how the box blur is implemented on [Box blurring method of Screen class][screen_boxblur] of the project and of course the at the source code itself at [repo page][repo].
