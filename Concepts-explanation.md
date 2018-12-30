@@ -4,9 +4,9 @@
 [boxblur]:https://github.com/sorhanp/particlefire-revision/wiki/Box-blur
 [fps_limit]:https://github.com/sorhanp/particlefire-revision/wiki/Limiting-frame-rate
 
-On these sub pages concepts of this program are explained more in detail.
-
 # Table of Contents
+On following sub pages concepts of this program are explained more in detail:
+
 1. [Particle drawing][particle_drawing]
 2. [Particle drawing - Position and movement][position_movement]
 3. [Particle drawing - Color][color]
