@@ -24,6 +24,13 @@
 
 Most of the this program was written on the [C++ Tutorial for Complete Beginners][cppbeginners] course on section called Developing a Program: the Particle Fire Simulation. However, like the lecturer also noted, there are places where the code could be improved. For this there are great information floating around the web, such as [this Wikibook][cpp_optimizer]. This page is provide overview of how the program was improved and why the title has the word **revision** in it. For calculations of program’s performance there are tools available in variety of [integrated development environments][IDE]. On this performance overview report [Visual Studio 2017’s performance profiler][vs_profiler] was used. It gives great views about where [Central processing unit’s][cpu] (processor) performance is going and also how much [computer’s memory][memory] the program is reserving during execution and even displays what lines of code are the most resource intensive. All the results on this page are based on Visual Studios profiler’s output. Finally all the results are compared between the original version found from this [repo][caveofprogramming] and the revisioned version.
 
+# Table of Contents
+1. [Inclusion of frame rate limiter](#inclusion-of-frame-rate-limiter)
+2. [Improving the box blur algorithm](#improving-the-box-blur-algorithm)
+3. [Tweaking the SDL-library initialization and pixel buffer](#tweaking-the-sdl-library-initialization-and-pixel-buffer)
+4. [Other improvements](#other-improvements)
+5. [Final performance tests](#final-performance-tests)
+
 ### Inclusion of frame rate limiter
 First things first, since this is a graphical program there is always one way to make the program more efficient, and not use every bit of computing power available for every second, is by implementing [a frame rate limiter][fps_limiter]. To recap what the point of limiting frame rate is:
 >... to limit speed of game loop and save precious computer resources to another operations that user may want to do while using the program.
